@@ -1,7 +1,9 @@
 @import url("https://fonts.googleapis.com/css2?family=Winky+Rough:ital,wght@0,300..900;1,300..900&display=swap");
+@import url("https://fonts.googleapis.com/css2?family=Honk:SHLN@51.2&display=swap");
 /*
 Reinitialisation html 
 */
+/*-------------------------------------------------------------*/
 * {
   margin: 0;
   padding: 0;
@@ -13,12 +15,20 @@ body {
   min-height: 100vh;
   font-family: Georgia, "Times New Roman", Times, serif;
 }
-
+/*-------------------------------------------------------------*/
 header {
   background-color: black;
   display: flex;
   justify-content: space-between;
   box-shadow: 3px 3px 5px rgb(16, 1, 156), 3px 3px 5px rgb(196, 86, 255);
+  font-family: "Honk", system-ui;
+  font-optical-sizing: auto;
+  font-weight: 400;
+  font-style: normal;
+  font-variation-settings: "MORF" 15, "SHLN" 51.2;
+  font-size: 1.5em;
+  margin: 0px 50px 0px 50px;
+  border-radius: 5px;
 }
 
 header h2 {
@@ -55,9 +65,13 @@ nav a:hover {
   justify-content: center;
   justify-content: space-around;
   margin-top: 5%;
-  color: white;
   text-shadow: #0000ff violet;
-  font-family: winky Rought;
+  font-family: "Honk", system-ui;
+  font-optical-sizing: auto;
+  font-weight: 400;
+  font-style: normal;
+  font-variation-settings: "MORF" 15, "SHLN" 51.2;
+  font-size: 2em;
 }
 
 .welcome-section {
@@ -68,28 +82,20 @@ nav a:hover {
   margin: 100px;
   gap: 30px;
 }
-
+/*-------------------------------------------------------------*/
 /*
 EFFET BOX COLORÉ
 */
 .box {
   width: 25%;
-  height: 30%;
+  height: 25%;
   background-color: rgb(31, 31, 31);
   position: relative;
-  text-align: center;
-  justify-content: center;
-  align-content: center;
-  font-size: 80%;
-  text-shadow: 1px 1px 2px rgb(135, 3, 200), 0 0 1em blue,
-    0 0 0.2em rgb(102, 0, 218);
-  color: white;
-  font: 0, 5em Georgia, serif;
+  border-radius: 10px;
 }
-
 .box img {
   width: 100%;
-  overflow: hidden;
+  border-radius: 10px;
 }
 
 .box::before,
@@ -112,10 +118,11 @@ EFFET BOX COLORÉ
   );
   width: 100%;
   height: 100%;
-  transform: scale(1.02);
+  transform: scale(1);
   z-index: -1;
   background-size: 500%;
   animation: animate 20s infinite;
+  border-radius: 10px;
 }
 
 .box::after {
@@ -132,4 +139,154 @@ EFFET BOX COLORÉ
   100% {
     background-position: 0 0;
   }
+}
+/*-------------------------------------------------------------*/
+/*
+ANIMATION GOUTELLETTE COLORÉ DÉBUT
+*/
+
+.lines {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 100%;
+  margin: auto;
+  width: 90vw;
+}
+
+.line {
+  position: absolute;
+  width: 2px;
+  height: 100%;
+  top: 5%;
+  left: 50%;
+  background: rgba(10, 10, 10, 0);
+  overflow: hidden;
+}
+
+.line::after {
+  content: "";
+  display: block;
+  position: absolute;
+  height: 15vh;
+  width: 100%;
+  top: -50%;
+  left: 0;
+  background: linear-gradient(
+    to bottom,
+    rgba(255, 255, 255, 0) 0%,
+    #ffffff 75%,
+    #ffffff 100%
+  );
+  animation: drop 7s 0s infinite;
+  animation-fill-mode: forwards;
+  animation-timing-function: cubic-bezier(0.4, 0.26, 0, 0.97);
+}
+
+.line:nth-child(1) {
+  margin-left: -40%;
+}
+
+.line:nth-child(1)::after {
+  background: linear-gradient(
+    to bottom,
+    rgba(255, 0, 0, 0) 0%,
+    #ff0000 75%,
+    #ff0000 100%
+  );
+  animation-delay: 1s;
+}
+
+.line:nth-child(2) {
+  margin-left: -20%;
+}
+
+.line:nth-child(2)::after {
+  background: linear-gradient(
+    to bottom,
+    rgba(0, 255, 0, 0) 0%,
+    #00ff00 75%,
+    #00ff00 100%
+  );
+  animation-delay: 2s;
+}
+
+.line:nth-child(3) {
+  margin-left: 0%;
+}
+
+.line:nth-child(3)::after {
+  background: linear-gradient(
+    to bottom,
+    rgba(0, 0, 255, 0) 0%,
+    #0000ff 75%,
+    #0000ff 100%
+  );
+  animation-delay: 4.5s;
+}
+
+.line:nth-child(4) {
+  margin-left: 20%;
+}
+
+.line:nth-child(4)::after {
+  background: linear-gradient(
+    to bottom,
+    rgba(255, 255, 0, 0) 0%,
+    #ffff00 75%,
+    #ffff00 100%
+  );
+  animation-delay: 2s;
+}
+
+.line:nth-child(5) {
+  margin-left: 40%;
+}
+
+.line:nth-child(5)::after {
+  background: linear-gradient(
+    to bottom,
+    rgba(0, 255, 255, 0) 0%,
+    #00ffff 75%,
+    #00ffff 100%
+  );
+  animation-delay: 5s;
+}
+
+@keyframes drop {
+  0% {
+    top: -40%;
+  }
+  100% {
+    top: 110%;
+  }
+}
+/*
+ANIMATION GOUTELLETTE COLORÉ FIN
+*/
+/*-------------------------------------------------------------*/
+
+/*
+TITRE MUSIQUE TRANSITION PARTIE DEBUT
+*/
+.box-title-musique {
+  background-color: white;
+  height: 150px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 30px;
+}
+/*
+TITRE MUSIQUE TRANSITION PARTIE FIN
+*/
+
+/*-------------------------------------------------------------*/
+
+/*Section pour l'espace musique*/
+.box-container-musique {
+  background-color: rgb(10, 10, 10);
+  height: 500px;
+
 }
