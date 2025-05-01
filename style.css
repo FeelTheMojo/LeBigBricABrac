@@ -78,7 +78,6 @@ nav a:hover {
   display: flex;
   justify-content: center;
   align-items: center;
-
   margin: 100px;
   gap: 30px;
 }
@@ -286,7 +285,21 @@ TITRE MUSIQUE TRANSITION PARTIE FIN
 
 /*Section pour l'espace musique*/
 .box-container-musique {
-  background-color: rgb(10, 10, 10);
+  background-color: rgb(0, 0, 0);
   height: 500px;
-
 }
+
+.box-musique-youtube, .spotify-soudcloud-playlist  {
+  display: flex;
+  justify-content: center;
+  align-content: center;
+  gap: 30px;
+  margin-top: 10%;
+  box-shadow: 20px 20px;
+}
+
+.box-musique-youtube iframe {
+  border-radius: 20px;
+}
+
+
