@@ -66,15 +66,19 @@ nav a:hover {
   justify-content: space-around;
   margin-top: 5%;
   text-shadow: #0000ff violet;
+}
+.welcome-name h2,
+.box-title-musique h2 {
   font-family: "Honk", system-ui;
   font-optical-sizing: auto;
   font-weight: 400;
   font-style: normal;
   font-variation-settings: "MORF" 15, "SHLN" 51.2;
-  font-size: 2em;
+  font-size: 3em;
 }
 
-.welcome-section {
+.welcome-section,
+.box-container-longshortstories {
   display: flex;
   justify-content: center;
   align-items: center;
@@ -270,36 +274,102 @@ ANIMATION GOUTELLETTE COLORÉ FIN
 TITRE MUSIQUE TRANSITION PARTIE DEBUT
 */
 .box-title-musique {
-  background-color: white;
-  height: 150px;
+  background-color: rgb(10, 10, 10);
+  font-size: 20px;
   display: flex;
   align-items: center;
   justify-content: center;
-  font-size: 30px;
 }
+
 /*
 TITRE MUSIQUE TRANSITION PARTIE FIN
 */
 
 /*-------------------------------------------------------------*/
 
-/*Section pour l'espace musique*/
+/*SECTION MUSIQUE DÉBUT */
 .box-container-musique {
-  background-color: rgb(0, 0, 0);
-  height: 500px;
+  padding: 5%;
 }
 
-.box-musique-youtube, .spotify-soudcloud-playlist  {
+.box-musique-youtube,
+.spotify-soudcloud-playlist {
   display: flex;
   justify-content: center;
   align-content: center;
-  gap: 30px;
-  margin-top: 10%;
-  box-shadow: 20px 20px;
+  gap: 2%;
+  margin-top: 5%;
 }
 
 .box-musique-youtube iframe {
   border-radius: 20px;
 }
 
+/*SECTION MUSIQUE FIN */
 
+/*SECTION LONGSHORTSTORIES*/
+
+.box-longshortstory img {
+  width: 50%;
+  border-radius: 5%;
+}
+
+/*---------------------------
+RESPONSIVE QUERIES
+---------------------------*/
+@media screen and (max-width: 768px) {
+  header {
+    font-size: 1em;
+    margin: 10px;
+  }
+
+  nav ul {
+    flex-direction: column;
+    gap: 10px;
+    padding: 10px 0;
+  }
+
+  nav a {
+    padding: 10px;
+  }
+
+  .welcome-name {
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    gap: 10px;
+  }
+
+  .welcome-name h2,
+  .box-title-musique h2 {
+    font-size: 2em;
+    text-align: center;
+  }
+
+  .welcome-section {
+    margin: 30px 20px;
+    flex-direction: column;
+  }
+
+  .box {
+    width: 90%;
+  }
+
+  .lines {
+    width: 100vw;
+  }
+
+  .box-musique-youtube,
+  .spotify-soudcloud-playlist {
+    flex-direction: column;
+    align-items: center;
+    gap: 40px; /* Ajoute plus d’espace entre les iframes */
+  }
+
+  .box-musique-youtube iframe,
+  .spotify-soudcloud-playlist iframe {
+    width: 100%;
+    height: auto;
+    max-width: 600px;
+  }
+}
