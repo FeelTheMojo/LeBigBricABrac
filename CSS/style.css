@@ -28,6 +28,8 @@ header {
   font-size: 1.5em;
   margin: 0px 50px 0px 50px;
   border-radius: 5px;
+  position: relative;
+  z-index: 10;
 }
 
 header h2 {
@@ -277,6 +279,7 @@ TITRE MUSIQUE TRANSITION PARTIE DEBUT
   display: flex;
   align-items: center;
   justify-content: center;
+  margin-top: 5%;
 }
 
 /*
