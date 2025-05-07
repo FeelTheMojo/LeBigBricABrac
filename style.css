@@ -9,7 +9,6 @@ Reinitialisation html
   padding: 0;
   box-sizing: border-box;
 }
-
 body {
   background-color: rgb(10, 10, 10);
   min-height: 100vh;
@@ -77,8 +76,7 @@ nav a:hover {
   font-size: 3em;
 }
 
-.welcome-section,
-.box-container-longshortstories {
+.welcome-section {
   display: flex;
   justify-content: center;
   align-items: center;
@@ -309,9 +307,51 @@ TITRE MUSIQUE TRANSITION PARTIE FIN
 
 /*SECTION LONGSHORTSTORIES*/
 
+.box-container-longshortstories {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  margin-top: 5%;
+
+}
+
+.box-longshortstory {
+  width: 30%;
+  text-align: center;
+  color: white;
+  position: relative;
+  padding: 5px;
+}
+
 .box-longshortstory img {
-  width: 50%;
-  border-radius: 5%;
+  width: 100%;           
+  height: 550px;         
+  margin-top: 30px;
+  object-fit: cover;    
+  transition: transform 0.5s ease, filter 0.5s ease;
+}
+
+.box-longshortstory img:hover{
+  transform: scale(1.1);
+  filter: blur(2px);
+  
+}
+
+.hover-text {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  color: white;
+  background: rgba(0, 0, 0, 0.1);
+  font-size: 40px;
+  border-radius: 10px;
+  opacity: 0;
+  transition: opacity 0.4s ease;
+  pointer-events: none;
+}
+.box-longshortstory:hover .hover-text {
+  opacity: 1;
 }
 
 /*---------------------------
