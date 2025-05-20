@@ -354,6 +354,14 @@ TITRE MUSIQUE TRANSITION PARTIE FIN
 .box-longshortstory:hover .hover-text {
   opacity: 1;
 }
+/*FORM---------------------------------------
+-------------------------------------------*/
+form{
+  text-align: center;
+  margin: 40%;
+  color: white;
+}
+
 
 /*---------------------------
 RESPONSIVE QUERIES

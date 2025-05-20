@@ -1,20 +1,21 @@
-<?php 
+<?php
+try {
+    $db = new PDO('sqlite:news.db');
 
-$db = new SQLite3( 'blog.sqlite');
+    $query = "
+    CREATE TABLE IF NOT EXISTS news (
+        id INTEGER PRIMARY KEY AUTOINCREMENT,
+        title TEXT NOT NULL,
+        content TEXT NOT NULL,
+        image TEXT,
+        created_at DATETIME DEFAULT CURRENT_TIMESTAMP
+    );
+    ";
 
-$db->exec( "CREATE TABLE IF NOT EXISTS users(
-    id INTEGER PRIMARY KEY AUTOINCREMENT,
-    username TEXT NOT NULL,
-    passeword TEXT NOT NULL
-    )");
+    $db->exec($query);
 
-
-
-$db->exec( "CREATE TABLE IF NOT EXISTS articles (
-    id INTEGER PRIMARY KEY AUTOINCREMENT,
-    titre TEXT NOT NULL,
-    contenu TEXT NOT NULL,
-    date_publication DATETIME DEFAULT CURRENT_TIMESTAMP)");
-
-    echo "Base de donnée initialiséé avec succès.";
-    ?>
+    echo "✅ Base de données initialisée avec succès.";
+} catch (PDOException $e) {
+    echo "❌ Erreur : " . $e->getMessage();
+}
+?>
