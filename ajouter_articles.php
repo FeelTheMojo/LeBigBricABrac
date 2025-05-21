@@ -24,20 +24,29 @@
 
 
     <section class="form-add">
-        <h2> Ajouter un nouvelle article / ou une Long Story Short</h2>
-        <form action="" method="post" enctype="" multipart/form-data>
+        <h2> Ajouter un article / ou une Long Story Short</h2>
+        <form action="traiter_articles.php" method="post" enctype="multipart/form-data">
+            
             <div class="titre-nouvelle">
-                <label for="title"> Titre de la nouvelle</label>
+                <label for="title"> Titre de la nouvelle :</label>
                 <input type="text" name="title" id="title" required>
+                
             </div>
 
             <div class="contenu-nouvelle">
-                <label for="content">Contenu de la nouvelle</label>
-                <textarea name="content" id="content"></textarea>
+                <label for="content"> Contenu de la nouvelle : </label>
+                <textarea name="content" id="content" rows="20" cols="70"></textarea>
+            
             </div>
 
-            <div class="image">Couverture</div>
+            <div class="couverture">
+                <label for="image"></label>
             <input type="file" name="image" id="image">
+            </div>
+
+            <input type="submit" value="Publier la nouvelle/article">
+
+        
         </form>
 
     </section>

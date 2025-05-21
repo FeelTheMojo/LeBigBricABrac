@@ -356,10 +356,29 @@ TITRE MUSIQUE TRANSITION PARTIE FIN
 }
 /*FORM---------------------------------------
 -------------------------------------------*/
-form{
+.form-add {
   text-align: center;
-  margin: 40%;
+  margin: 20%;
+  font-family: "Honk", system-ui;
+}
+.form-add h2{
+  font-size: 2rem;
+}
+form {
   color: white;
+  margin: 50px;
+  justify-content: center;
+}
+form input{
+  margin: 5%;
+}
+form label{
+  font-size: 1.5rem;
+}
+
+input[type=submit]{
+width: 50%;
+height: 50px;
 }
 
 
