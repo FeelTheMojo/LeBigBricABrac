@@ -1,9 +1,9 @@
 <?php
 try {
-    $db = new PDO('sqlite:news.db');
+    $db = new PDO('sqlite:articles.db');
 
     $query = "
-    CREATE TABLE IF NOT EXISTS news (
+    CREATE TABLE IF NOT EXISTS articles (
         id INTEGER PRIMARY KEY AUTOINCREMENT,
         title TEXT NOT NULL,
         content TEXT NOT NULL,

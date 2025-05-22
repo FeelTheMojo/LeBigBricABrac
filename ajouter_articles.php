@@ -21,11 +21,16 @@
             </ul>
         </nav>
     </header>
+    
+    <div class="bienvenu">
+    <h2>Bienvenu membre REDAKS</h2>
+    <a href="deconnexion.php">Se déconnecter</a>
+    </div>
 
 
     <section class="form-add">
         <h2> Ajouter un article / ou une Long Story Short</h2>
-        <form action="traiter_articles.php" method="post" enctype="multipart/form-data">
+        <form action="traiter_articles.php" method="POST" enctype="multipart/form-data">
             
             <div class="titre-nouvelle">
                 <label for="title"> Titre de la nouvelle :</label>
