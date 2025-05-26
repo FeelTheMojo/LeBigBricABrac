@@ -361,7 +361,7 @@ TITRE MUSIQUE TRANSITION PARTIE FIN
   margin: 20%;
   font-family: "Honk", system-ui;
 }
-.form-add h2{
+.form-add h2 {
   font-size: 2rem;
 }
 form {
@@ -369,53 +369,56 @@ form {
   margin: 50px;
   justify-content: center;
 }
-form input{
+form input {
   margin: 5%;
 }
-form label{
+form label {
   font-size: 1.5rem;
 }
 
-input[type=submit]{
-width: 50%;
-height: 50px;
+input[type="submit"] {
+  width: 50%;
+  height: 50px;
 }
 
 /* PAGE AJOUTER UN div bienvenu et deconnexion*/
 
-.bienvenu{
+.dashboard-welcome {
+  font-family: honk;
   display: flex;
-  color: white  ;
+  justify-content: space-around;
+  margin-top: 5%;
+  font-size: 40px;
 }
 
 /* PAGE ABOUT*/
-.paragraph-presentation{
+.paragraph-presentation {
   color: rgb(255, 191, 94);
   text-align: center;
   margin-top: 5%;
   margin-right: 15%;
   margin-left: 15%;
 }
-.paragraph-presentation p{
+.paragraph-presentation p {
   margin-top: 3%;
   line-height: 30px;
 }
 
-.linktree{
+/* PAGE LINKTREE*/
+.linktree {
   text-align: center;
   color: white;
-  margin-top: 10%;
-  padding: 10%;
-  gap: 10%;
+  padding: 5%;
+  gap: 5%;
 }
-.bouton-link{
+.bouton-link {
   display: flex;
   flex-direction: column;
   align-content: center;
 }
-.bouton-link button{
+.bouton-link button {
   margin-top: 5%;
-  background:rgb(0, 0, 0);
+  background: rgb(0, 0, 0);
   height: 50px;
   margin-bottom: 5%;
   font-family: honk;
@@ -424,18 +427,14 @@ height: 50px;
   border-radius: 20px;
   cursor: pointer;
 }
-.bouton-link button:hover{
+.bouton-link button:hover {
   transform: scale(1.1);
-
 }
-.bouton-link h2{
+.bouton-link h2 {
   font-family: honk;
   font-size: 40px;
   letter-spacing: 10px;
 }
-
-
-
 
 /*---------------------------
 RESPONSIVE QUERIES

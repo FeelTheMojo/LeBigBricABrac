@@ -17,24 +17,23 @@
                 <li><a href="index.html">Home</a></li>
                 <li><a href="#">About</a></li>
                 <li><a href="#">Contact</a></li>
-                <li><a href="pageadministrateur.html">Espace Administrateur/Rédacteurs</a></li>
             </ul>
         </nav>
     </header>
 
     <section class="form-add">
         <h2> PAGE DE CONNEXION POUR LES REDAKS</h2>
-        <form action="traiter_articles.php" method="POST" enctype="multipart/form-data">
-            
+
+        <form action="login.php" method="POST">    
             <div class="titre-nouvelle">
-                <label for="title"> IDENTIFIANT</label>
-                <input type="text" name="title" id="title" required>
+                <label for="username"> IDENTIFIANT</label>
+                <input type="text" name="username" id="username" required>
                 
             </div>
 
             <div class="contenu-nouvelle">
-                <label for="content"> MOT DE PASSE : </label>
-                <input type="texte" name="content" id="content" required>
+                <label for="password"> MOT DE PASSE : </label>
+                <input type="password" name="password" id="password" required>
             
             </div>
 

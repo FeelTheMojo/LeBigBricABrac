@@ -2,7 +2,7 @@
 try {
     $db = new PDO('sqlite:articles.db');
 
-    $query = "
+    $query_articles = "
     CREATE TABLE IF NOT EXISTS articles (
         id INTEGER PRIMARY KEY AUTOINCREMENT,
         title TEXT NOT NULL,
@@ -11,8 +11,18 @@ try {
         created_at DATETIME DEFAULT CURRENT_TIMESTAMP
     );
     ";
+    $query_users = " 
+    CREATE TABLE IF NOT EXISTS users (
+        id INTEGER PRIMARY KEY AUTOINCREMENT,
+        username TEXT NOT NULL UNIQUE,
+        password TEXT NOT NULL,
+        role TEXT CHECK (role IN ('admin', 'redacteur')) NOT NULL );
+        ";
 
-    $db->exec($query);
+
+
+    $db->exec($query_articles);
+    $db->exec($query_users);
 
     echo "✅ Base de données initialisée avec succès.";
 } catch (PDOException $e) {

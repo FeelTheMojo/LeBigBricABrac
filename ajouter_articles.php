@@ -4,7 +4,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="ajouter-articlescss.css">
 
     <title>Ajouter un article ou une nouvelle</title>
 </head>
@@ -14,19 +14,10 @@
         <h2>Le Big Bric à Brac</h2>
         <nav>
             <ul>
-                <li><a href="index.html">Home</a></li>
-                <li><a href="#">About</a></li>
-                <li><a href="#">Contact</a></li>
-                <li><a href="pageadministrateur.html">Espace Administrateur/Rédacteurs</a></li>
+                <li> <a href="page_authentification.php">Se déconnecter</a></li>
             </ul>
         </nav>
     </header>
-    
-    <div class="bienvenu">
-    <h2>Bienvenu membre REDAKS</h2>
-    <a href="deconnexion.php">Se déconnecter</a>
-    </div>
-
 
     <section class="form-add">
         <h2> Ajouter un article / ou une Long Story Short</h2>
@@ -49,9 +40,8 @@
             <input type="file" name="image" id="image">
             </div>
 
-            <input type="submit" value="Publier la nouvelle/article">
+            <input type="submit" value="Publier nouvelle/article">
 
-        
         </form>
 
     </section>
