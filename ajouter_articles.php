@@ -24,13 +24,13 @@
         <form action="traiter_articles.php" method="POST" enctype="multipart/form-data">
             
             <div class="titre-nouvelle">
-                <label for="title"> Titre de la nouvelle :</label>
+                <label for="title"> Titre de l'article / nouvelle :</label>
                 <input type="text" name="title" id="title" required>
                 
             </div>
 
             <div class="contenu-nouvelle">
-                <label for="content"> Contenu de la nouvelle : </label>
+                <label for="content"> Contenu du post : </label>
                 <textarea name="content" id="content" rows="20" cols="70"></textarea>
             
             </div>
@@ -40,7 +40,7 @@
             <input type="file" name="image" id="image">
             </div>
 
-            <input type="submit" value="Publier nouvelle/article">
+            <input type="submit" value="Envoyer l'article/nouvelle dans la zone d'attente">
 
         </form>
 

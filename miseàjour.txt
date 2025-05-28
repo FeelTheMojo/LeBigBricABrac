@@ -1,0 +1,2 @@
+                <li><a href="init_db.php">(Base de donnée maj)</a></li>
+                <li><a href="ajouter_users.php">(ajouter utilisateur)</a></li>

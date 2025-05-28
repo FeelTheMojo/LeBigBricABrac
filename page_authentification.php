@@ -11,10 +11,9 @@
 <body>
 
     <header>
-        <h2>Le Big Bric à Brac</h2>
+        <h2><a href="index.html">Le Big Bric à Brac</a></h2>
         <nav>
             <ul>
-                <li><a href="index.html">Home</a></li>
                 <li><a href="#">About</a></li>
                 <li><a href="#">Contact</a></li>
             </ul>
