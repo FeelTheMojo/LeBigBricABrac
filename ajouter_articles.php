@@ -4,9 +4,9 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <link rel="stylesheet" href="ajouter-articlescss.css">
+    <link rel="stylesheet" href="style.css">
 
-    <title>Ajouter un article ou une nouvelle</title>
+    <title>Ajouter un article ou LSS</title>
 </head>
 
 <body>
@@ -24,25 +24,26 @@
         <form action="traiter_articles.php" method="POST" enctype="multipart/form-data">
             
             <div class="titre-nouvelle">
-                <label for="title"> Titre de l'article / nouvelle :</label>
+                <label for="title"> TITRE ARTICLE/ LSS :</label>
                 <input type="text" name="title" id="title" required>
                 
             </div>
 
+            <label for="type_content" id="type_content">SELECTIONNER LE TYPE DE CONTENU :</label>
             <select name="type_content" id="type_content" required>
-                <option value="article">Article</option>
-                <option value="nouvelle">Nouvelle</option>
+                <option value="">--CHOISIR UN TYPE DE PUBLICATION--</option>
+                <option value="article">ARTICLE</option>
+                <option value="nouvelle">NOUVELLE</option>
             </select>
 
 
             <div class="contenu-nouvelle">
-                <label for="content" required> Contenu du post : </label>
-                <textarea name="content" id="content" rows="20" cols="70"></textarea>
-            
+                <label for="document">AJOUTER LE FICHIER CONTENANT ARTICLE/LSS:</label>
+                <input type="file" name="document" id="document" accept=".pdf,.doc,.docx">
             </div>
 
             <div class="couverture">
-                <label for="image"></label>
+            <label for="image">AJOUTER UNE IMAGE DE COUVERTURE :</label>
             <input type="file" name="image" id="image" required>
             </div>
 

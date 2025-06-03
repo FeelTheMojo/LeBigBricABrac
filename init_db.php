@@ -8,8 +8,10 @@ try {
         title TEXT NOT NULL,
         content TEXT NOT NULL,
         image TEXT,
+        created_by INTEGRER,
         created_at DATETIME DEFAULT CURRENT_TIMESTAMP,
         type_content TEXT,
+        document TEXT,
         status TEXT DEFAULT 'standby'
     )
     ";

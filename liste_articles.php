@@ -42,8 +42,10 @@ try {
             <tr>
                 <th>Image</th>
                 <th>Titre</th>
-                <th>Date</th>
                 <th>Type</th>
+                <th>Auteur</th>
+                <th>Date</th>
+                <th>Document</th>
                 <th>Statut</th>
                 <th>Actions</th>
             </tr>
@@ -59,16 +61,38 @@ try {
                     <?php endif; ?>
                 </td>
                 <td><?= htmlspecialchars($article['title']) ?></td>
-                <td><?= htmlspecialchars($article['created_at']) ?></td>
                 <td><?= htmlspecialchars($article['type_content']) ?></td>
-                <td><?= htmlspecialchars($article['status']) ?></td>
+                <td><?= htmlspecialchars($article['created_by']) ?></td>
+                <td><?= htmlspecialchars($article['created_at']) ?></td>
+                <td>
+                 <?php if (!empty($article['image']) && file_exists($article['document'])): ?>
+                        <a href="<?= htmlspecialchars($article['document']) ?>" target="_blank"> Télécharger le document</a>
+                    <?php else: ?>
+                        Aucun document
+                    <?php endif; ?>
+                </td>
+                <td>
+                <?= ucfirst($article['status'] ?? 'standby') ?></td>
+
                 <td>
                     <form action="changer_statut.php" method="POST" style="display:inline;">
-                        <input type="hidden" name="article_id" value="<?= $article['id'] ?>">
-                        <button class="btn-status" name="status" value="standby">Standby</button>
-                        <button class="btn-status" name="status" value="validé">Validé</button>
-                        <button class="btn-status" name="status" value="publié">Publié</button>
-                    </form>
+                    <input type="hidden" name="article_id" value="<?= $article['id'] ?>">
+                    <input type="hidden" name="status" value="standby">
+                    <button class="btn-status" type="submit">Stand-by</button>
+                </form>
+
+                <form action="changer_statut.php" method="POST" style="display:inline;">
+                <input type="hidden" name="article_id" value="<?= $article['id'] ?>">
+                <input type="hidden" name="status" value="valide">
+                <button class="btn-status" type="submit">Validé</button>
+                </form>
+
+                <form action="changer_statut.php" method="POST" style="display:inline;">
+                <input type="hidden" name="article_id" value="<?= $article['id'] ?>">
+                <input type="hidden" name="status" value="publie">
+                <button class="btn-status" type="submit">Publié</button>
+                </form>
+
                     <br>
                     <a href="supprimer_article.php?id=<?= $article['id'] ?>" onclick="return confirm('Supprimer cet article ?')">Supprimer</a>
                 </td>
