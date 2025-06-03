@@ -8,18 +8,20 @@ try {
         title TEXT NOT NULL,
         content TEXT NOT NULL,
         image TEXT,
-        created_at DATETIME DEFAULT CURRENT_TIMESTAMP
-    );
+        created_at DATETIME DEFAULT CURRENT_TIMESTAMP,
+        type_content TEXT,
+        status TEXT DEFAULT 'standby'
+    )
     ";
-    $query_users = " 
+
+    $query_users = "
     CREATE TABLE IF NOT EXISTS users (
         id INTEGER PRIMARY KEY AUTOINCREMENT,
         username TEXT NOT NULL UNIQUE,
         password TEXT NOT NULL,
-        role TEXT CHECK (role IN ('admin', 'redacteur')) NOT NULL );
-        ";
-
-
+        role TEXT CHECK (role IN ('admin', 'redacteur')) NOT NULL
+    )
+    ";
 
     $db->exec($query_articles);
     $db->exec($query_users);

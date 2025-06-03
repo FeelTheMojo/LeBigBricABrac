@@ -2,6 +2,7 @@
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     $title = $_POST['title'] ?? '';
     $content = $_POST['content'] ?? '';
+    $type_content = $_POST['type_content'] ?? '';
     $imagePath = null;
 
     // Gérer l'upload d'image
@@ -30,11 +31,13 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         $db = new PDO('sqlite:articles.db');
         $db->setAttribute(PDO::ATTR_ERRMODE, PDO::ERRMODE_EXCEPTION);
 
-        $stmt = $db->prepare("INSERT INTO articles (title, content, image) VALUES (:title, :content, :image)");
+        $stmt = $db->prepare("INSERT INTO articles (title, content, image, type_content) VALUES (:title, :content, :image, :type_content)");
         $stmt->execute([
             ':title' => $title,
             ':content' => $content,
-            ':image' => $imagePath
+            ':image' => $imagePath,
+            ':type_content' => $type_content,
+            
         ]);
 
         echo "Article ajouté avec succès.";

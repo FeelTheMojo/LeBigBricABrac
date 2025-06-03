@@ -29,15 +29,21 @@
                 
             </div>
 
+            <select name="type_content" id="type_content" required>
+                <option value="article">Article</option>
+                <option value="nouvelle">Nouvelle</option>
+            </select>
+
+
             <div class="contenu-nouvelle">
-                <label for="content"> Contenu du post : </label>
+                <label for="content" required> Contenu du post : </label>
                 <textarea name="content" id="content" rows="20" cols="70"></textarea>
             
             </div>
 
             <div class="couverture">
                 <label for="image"></label>
-            <input type="file" name="image" id="image">
+            <input type="file" name="image" id="image" required>
             </div>
 
             <input type="submit" value="Envoyer l'article/nouvelle dans la zone d'attente">

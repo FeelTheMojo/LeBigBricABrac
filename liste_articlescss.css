@@ -1,0 +1,116 @@
+@import url("https://fonts.googleapis.com/css2?family=Winky+Rough:ital,wght@0,300..900;1,300..900&display=swap");
+@import url("https://fonts.googleapis.com/css2?family=Honk:SHLN@51.2&display=swap");
+/*
+Reinitialisation html 
+*/
+/*-------------------------------------------------------------*/
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+body {
+  background-color: rgb(10, 10, 10);
+  min-height: 100vh;
+  font-family: Georgia, "Times New Roman", Times, serif;
+}
+/*-------------------------------------------------------------*/
+header {
+  background-color: black;
+  display: flex;
+  justify-content: space-between;
+  box-shadow: 3px 3px 5px rgb(16, 1, 156), 3px 3px 5px rgb(196, 86, 255);
+  font-family: "Honk", system-ui;
+  font-optical-sizing: auto;
+  font-weight: 400;
+  font-style: normal;
+  font-variation-settings: "MORF" 15, "SHLN" 51.2;
+  font-size: 1.3em;
+  margin: 0px 50px 0px 50px;
+  border-radius: 5px;
+  position: relative;
+  z-index: 10;
+}
+
+header h2 {
+  color: whitesmoke;
+}
+
+nav {
+  display: flex;
+  color: white;
+  text-align: center;
+}
+
+nav ul {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  list-style: none;
+}
+nav a {
+  height: 100%;
+  text-decoration: none;
+  padding: 0 40px;
+  color: whitesmoke;
+}
+
+nav a:hover {
+  background-color: rgba(0, 0, 255, 0.338);
+  text-shadow: 15px 10px 10px blue;
+}
+
+
+/*---------------------------
+Table liste articles
+---------------------------*/
+
+table{
+  border-collapse: collapse;
+  color: white;
+  width: 250px;
+  text-align: center;
+  margin: 10% 20% 20%;
+}
+
+h3{
+    margin-top: 5%;
+    font-family: honk ;
+    text-align: center;
+    font-size: 30px;
+}
+
+th,td{
+  max-width: 250px;
+  min-width: 150px;
+  overflow: auto;
+  padding: 10px;
+  box-sizing: border-box;
+  text-align: center;
+  color: white ;
+
+  padding: 10px; border: 1px solid #ccc; text-align: center;
+}
+th{
+  background-color:rgb(205, 113, 0);
+  color: white;
+}
+
+.btn-status { 
+    margin: 2px;
+    padding: 5px 10px; 
+    cursor: pointer; 
+}
+
+ img { max-width: 100px; }
+
+/* PAGE AJOUTER UN div bienvenu et deconnexion*/
+
+.dashboard-welcome {
+  font-family: honk;
+  display: flex;
+  justify-content: space-around;
+  margin-top: 5%;
+  font-size: 40px;
+}
