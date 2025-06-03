@@ -1,33 +1,104 @@
+@import url("https://fonts.googleapis.com/css2?family=Winky+Rough:ital,wght@0,300..900;1,300..900&display=swap");
+@import url("https://fonts.googleapis.com/css2?family=Honk:SHLN@51.2&display=swap");
+/*
+Reinitialisation html 
+*/
+/*-------------------------------------------------------------*/
 * {
   margin: 0;
   padding: 0;
   box-sizing: border-box;
 }
-
 body {
-  height: 80vh;
-  background-color: #131416;
+  background-color: rgb(10, 10, 10);
+  min-height: 100vh;
+  font-family: Georgia, "Times New Roman", Times, serif;
+}
+/*-------------------------------------------------------------*/
+header {
+  background-color: black;
+  display: flex;
+  justify-content: space-between;
+  box-shadow: 3px 3px 5px rgb(16, 1, 156), 3px 3px 5px rgb(196, 86, 255);
+  font-family: "Honk", system-ui;
+  font-optical-sizing: auto;
+  font-weight: 400;
+  font-style: normal;
+  font-variation-settings: "MORF" 15, "SHLN" 51.2;
+  font-size: 1.3em;
+  margin: 0px 50px 0px 50px;
+  border-radius: 5px;
+  position: relative;
+  z-index: 10;
+}
+
+header h2 {
+  color: whitesmoke;
+}
+
+nav {
+  display: flex;
+  color: white;
+  text-align: center;
+}
+
+nav ul {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  list-style: none;
+}
+nav a {
+  height: 100%;
+  text-decoration: none;
+  padding: 0 40px;
+  color: whitesmoke;
+}
+
+nav a:hover {
+  background-color: rgba(0, 0, 255, 0.338);
+  text-shadow: 15px 10px 10px blue;
+}
+
+.welcome-name {
+  display: flex;
+  justify-content: center;
+  justify-content: space-around;
+  margin-top: 5%;
+  text-shadow: #0000ff violet;
+}
+.welcome-name h2,
+.box-title-musique h2 {
+  font-family: "Honk", system-ui;
+  font-optical-sizing: auto;
+  font-weight: 400;
+  font-style: normal;
+  font-variation-settings: "MORF" 15, "SHLN" 51.2;
+  font-size: 3em;
+}
+
+.welcome-section {
   display: flex;
   justify-content: center;
   align-items: center;
-  flex-direction: column;
-  gap: 80px;
+  margin: 100px;
+  gap: 30px;
 }
-
+/*-------------------------------------------------------------*/
+/*
+EFFET BOX COLORÉ
+*/
 .box {
-  width: 400px;
-  height: 300px;
+  width: 25%;
+  height: 25%;
   background-color: rgb(31, 31, 31);
   position: relative;
-  text-align: center;
-  justify-content: center;
-  align-content: center;
-  font-size: 80%;
-
-  text-shadow: 1px 1px 2px rgb(135, 3, 200), 0 0 1em blue,
-    0 0 0.2em rgb(102, 0, 218);
-  color: white;
-  font: 0, 5em Georgia, serif;
+  border-radius: 10px;
+}
+.box img {
+  width: 100%;
+  border-radius: 10px;
 }
 
 .box::before,
@@ -50,10 +121,11 @@ body {
   );
   width: 100%;
   height: 100%;
-  transform: scale(1.02);
+  transform: scale(1);
   z-index: -1;
   background-size: 500%;
   animation: animate 20s infinite;
+  border-radius: 10px;
 }
 
 .box::after {
@@ -71,10 +143,360 @@ body {
     background-position: 0 0;
   }
 }
+/*-------------------------------------------------------------*/
+/*
+ANIMATION GOUTELLETTE COLORÉ DÉBUT
+*/
 
-.text-supp {
-  text-shadow: 1px 1px 2px black, 0 0 1em blue, 0 0 0.2em blue;
-  color: white;
-  font: 1.5em Georgia, serif;
+.lines {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 100%;
+  margin: auto;
+  width: 90vw;
+}
+
+.line {
+  position: absolute;
+  width: 2px;
+  height: 100%;
+  top: 5%;
+  left: 50%;
+  background: rgba(10, 10, 10, 0);
+  overflow: hidden;
+}
+
+.line::after {
+  content: "";
+  display: block;
+  position: absolute;
+  height: 15vh;
+  width: 100%;
+  top: -50%;
+  left: 0;
+  background: linear-gradient(
+    to bottom,
+    rgba(255, 255, 255, 0) 0%,
+    #ffffff 75%,
+    #ffffff 100%
+  );
+  animation: drop 7s 0s infinite;
+  animation-fill-mode: forwards;
+  animation-timing-function: cubic-bezier(0.4, 0.26, 0, 0.97);
+}
+
+.line:nth-child(1) {
+  margin-left: -40%;
+}
+
+.line:nth-child(1)::after {
+  background: linear-gradient(
+    to bottom,
+    rgba(255, 0, 0, 0) 0%,
+    #ff0000 75%,
+    #ff0000 100%
+  );
+  animation-delay: 1s;
+}
+
+.line:nth-child(2) {
+  margin-left: -20%;
+}
+
+.line:nth-child(2)::after {
+  background: linear-gradient(
+    to bottom,
+    rgba(0, 255, 0, 0) 0%,
+    #00ff00 75%,
+    #00ff00 100%
+  );
+  animation-delay: 2s;
+}
+
+.line:nth-child(3) {
+  margin-left: 0%;
+}
+
+.line:nth-child(3)::after {
+  background: linear-gradient(
+    to bottom,
+    rgba(0, 0, 255, 0) 0%,
+    #0000ff 75%,
+    #0000ff 100%
+  );
+  animation-delay: 4.5s;
+}
+
+.line:nth-child(4) {
+  margin-left: 20%;
+}
+
+.line:nth-child(4)::after {
+  background: linear-gradient(
+    to bottom,
+    rgba(255, 255, 0, 0) 0%,
+    #ffff00 75%,
+    #ffff00 100%
+  );
+  animation-delay: 2s;
+}
+
+.line:nth-child(5) {
+  margin-left: 40%;
+}
+
+.line:nth-child(5)::after {
+  background: linear-gradient(
+    to bottom,
+    rgba(0, 255, 255, 0) 0%,
+    #00ffff 75%,
+    #00ffff 100%
+  );
+  animation-delay: 5s;
+}
+
+@keyframes drop {
+  0% {
+    top: -40%;
+  }
+  100% {
+    top: 110%;
+  }
+}
+/*
+ANIMATION GOUTELLETTE COLORÉ FIN
+*/
+/*-------------------------------------------------------------*/
+
+/*
+TITRE MUSIQUE TRANSITION PARTIE DEBUT
+*/
+.box-title-musique {
+  background-color: rgb(10, 10, 10);
+  font-size: 20px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-top: 5%;
+}
+
+/*
+TITRE MUSIQUE TRANSITION PARTIE FIN
+*/
+
+/*-------------------------------------------------------------*/
+
+/*SECTION MUSIQUE DÉBUT */
+.box-container-musique {
+  padding: 5%;
+}
+
+.box-musique-youtube,
+.spotify-soudcloud-playlist {
+  display: flex;
+  justify-content: center;
+  align-content: center;
+  gap: 2%;
+  margin-top: 5%;
+}
+
+.box-musique-youtube iframe {
+  border-radius: 20px;
+}
+
+/*SECTION MUSIQUE FIN */
+
+/*SECTION LONGSHORTSTORIES*/
+
+.box-container-longshortstories {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  margin-top: 5%;
+}
+
+.box-longshortstory {
+  width: 30%;
   text-align: center;
+  color: white;
+  position: relative;
+  padding: 5px;
+}
+
+.box-longshortstory img {
+  width: 100%;
+  height: 450px;
+  margin-top: 30px;
+  object-fit: cover;
+  transition: transform 0.5s ease, filter 0.5s ease;
+}
+
+.box-longshortstory img:hover {
+  transform: scale(1.1);
+  filter: blur(2px);
+}
+
+.hover-text {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  color: white;
+  background: rgba(0, 0, 0, 0.1);
+  font-size: 40px;
+  border-radius: 10px;
+  opacity: 0;
+  transition: opacity 0.4s ease;
+  pointer-events: none;
+}
+.box-longshortstory:hover .hover-text {
+  opacity: 1;
+}
+/*FORM---------------------------------------
+-------------------------------------------*/
+.form-add {
+  text-align: center;
+  margin: 10%;
+  font-family: "Honk", system-ui;
+}
+.form-add h2 {
+  font-size: 2rem;
+}
+form {
+  color: white;
+  margin: 50px;
+  justify-content: center;
+}
+form input {
+  margin: 5%;
+}
+form label {
+  font-size: 1.5rem;
+}
+
+input[type="submit"] {
+  width: 50%;
+  height: 50px;
+}
+
+
+/* PAGE AJOUTER UN div bienvenu et deconnexion*/
+
+.dashboard-welcome {
+  font-family: honk;
+  display: flex;
+  justify-content: space-around;
+  margin-top: 5%;
+  font-size: 40px;
+}
+
+/* PAGE ABOUT*/
+.paragraph-presentation {
+  color: rgb(255, 191, 94);
+  text-align: center;
+  margin-top: 5%;
+  margin-right: 15%;
+  margin-left: 15%;
+}
+.paragraph-presentation p {
+  margin-top: 3%;
+  line-height: 30px;
+}
+
+/* PAGE LINKTREE*/
+.linktree {
+  text-align: center;
+  color: white;
+  padding: 5%;
+  gap: 5%;
+}
+.bouton-link {
+  display: flex;
+  flex-direction: column;
+  align-content: center;
+}
+.bouton-link button {
+  margin-top: 5%;
+  background: rgb(0, 0, 0);
+  height: 50px;
+  margin-bottom: 5%;
+  font-family: honk;
+  font-size: 30px;
+  border: 20px 2px black;
+  border-radius: 20px;
+  cursor: pointer;
+}
+.bouton-link button:hover {
+  transform: scale(1.1);
+}
+.bouton-link h2 {
+  font-family: honk;
+  font-size: 40px;
+  letter-spacing: 10px;
+}
+
+
+
+
+
+/*---------------------------
+RESPONSIVE QUERIES
+---------------------------*/
+@media screen and (max-width: 768px) {
+  header {
+    font-size: 1em;
+    margin: 10px;
+  }
+
+  nav ul {
+    flex-direction: column;
+    gap: 10px;
+    padding: 10px 0;
+  }
+
+  nav a {
+    padding: 10px;
+  }
+
+  .welcome-name {
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    gap: 10px;
+  }
+
+  .welcome-name h2,
+  .box-title-musique h2 {
+    font-size: 2em;
+    text-align: center;
+  }
+
+  .welcome-section {
+    margin: 30px 20px;
+    flex-direction: column;
+  }
+
+  .box {
+    width: 90%;
+  }
+
+  .lines {
+    width: 100vw;
+  }
+
+  .box-musique-youtube,
+  .spotify-soudcloud-playlist {
+    flex-direction: column;
+    align-items: center;
+    gap: 40px; /* Ajoute plus d’espace entre les iframes */
+  }
+
+  .box-musique-youtube iframe,
+  .spotify-soudcloud-playlist iframe {
+    width: 100%;
+    height: auto;
+    max-width: 600px;
+  }
 }
