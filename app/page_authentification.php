@@ -4,7 +4,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="/style.css">
     <title>Le Big Bric à Brac</title>
 </head>
 
@@ -23,7 +23,7 @@
     <section class="form-add">
         <h2> PAGE DE CONNEXION POUR LES REDAKS</h2>
 
-        <form action="login.php" method="POST">    
+        <form action="/app/login.php" method="POST">    
             <div class="titre-nouvelle">
                 <label for="username"> IDENTIFIANT</label>
                 <input type="text" name="username" id="username" required>

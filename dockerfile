@@ -1,15 +1,25 @@
-FROM php:8.2-apache
+# Dockerfile
+FROM arm64v8/php:8.2-apache
 
-# Installer les dépendances système nécessaires à pdo_sqlite
 RUN apt-get update && apt-get install -y \
     libsqlite3-dev \
     && docker-php-ext-install pdo pdo_sqlite
 
-# Copier le fichier de configuration php.ini personnalisé
-COPY php.ini /usr/local/etc/php/
+# Configuration Apache propre
+RUN echo "ServerName localhost" >> /etc/apache2/apache2.conf
 
-# Copier le code du projet dans le conteneur
-COPY . /var/www/html/
+# Active mod_rewrite si besoin
+RUN a2enmod rewrite
 
-# Donner les bons droits à Apache
-RUN chown -R www-data:www-data /var/www/html
+# Copie config PHP si tu en as une (sinon commente cette ligne)
+# COPY php.ini /usr/local/etc/php/
+
+# Structure de ton projet
+COPY ./public /var/www/html
+COPY ./app /var/www/app
+COPY ./data /var/www/data
+
+# Propriétés et droits
+RUN chown -R www-data:www-data /var/www
+
+WORKDIR /var/www/html

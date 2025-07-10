@@ -1,6 +1,10 @@
 <?php
+
+$dbPath = '/var/www/data/articles.db';
+
 try {
-    $db = new PDO('sqlite:articles.db');
+    $db = new PDO('sqlite:/var/www/data/articles.db');
+    $db->setAttribute(PDO::ATTR_ERRMODE, PDO::ERRMODE_EXCEPTION);
 
     $query_articles = "
     CREATE TABLE IF NOT EXISTS articles (

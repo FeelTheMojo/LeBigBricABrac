@@ -4,7 +4,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="/style.css">
 
     <title>Ajouter un article ou LSS</title>
 </head>
@@ -14,14 +14,14 @@
         <h2>Le Big Bric à Brac</h2>
         <nav>
             <ul>
-                <li> <a href="page_authentification.php">Se déconnecter</a></li>
+                <li><a href="/app/page_authentification.php">Espace REDAKS</a></li>
             </ul>
         </nav>
     </header>
 
     <section class="form-add">
         <h2> Ajouter un article / ou une Long Story Short</h2>
-        <form action="traiter_articles.php" method="POST" enctype="multipart/form-data">
+        <form action="../app/traiter_articles.php" method="POST" enctype="multipart/form-data">
             
             <div class="titre-nouvelle">
                 <label for="title"> TITRE ARTICLE/ LSS :</label>

@@ -2,9 +2,11 @@
 services:
   php:
     build: .
+    container_name: lebigbricabrac
     ports:
       - "8080:80"
     volumes:
-      - .:/var/www/html
+      - ./public:/var/www/html
+      - ./app:/var/www/app
       - ./uploads:/var/www/html/uploads
-    container_name: lebigbricabrac
+      - ./data:/var/www/data

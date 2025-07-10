@@ -6,7 +6,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 
     if ($id && in_array($status, ['standby', 'valide', 'publie'])) {
         try {
-            $db = new PDO('sqlite:articles.db');
+            $db = new PDO('sqlite:/var/www/data/articles.db');
             $db->setAttribute(PDO::ATTR_ERRMODE, PDO::ERRMODE_EXCEPTION);
 
             $stmt = $db->prepare("UPDATE articles SET status = :status WHERE id = :id");
@@ -15,7 +15,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                 ':id' => $id
             ]);
 
-            header('Location: liste_articles.php'); 
+            header('Location: /app/liste_articles.php'); 
             exit;
 
         } catch (PDOException $e) {
