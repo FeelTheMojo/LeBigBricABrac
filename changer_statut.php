@@ -15,8 +15,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                 ':id' => $id
             ]);
 
-            // Redirection vers la liste ou confirmation
-            header('Location: liste_articles.php'); // à adapter selon ta page
+            header('Location: liste_articles.php'); 
             exit;
 
         } catch (PDOException $e) {

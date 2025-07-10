@@ -3,7 +3,7 @@ ini_set('upload_max_filesize', '10M');
 ini_set('post_max_size', '12M');
 
 session_start();
-$created_by = $_SESSION['user_id'] ?? null; // Assure-toi que la session est bien démarrée et que user_id existe
+$created_by = $_SESSION['user_id'] ?? null; 
 
 
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
@@ -12,11 +12,10 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     $type_content = $_POST['type_content'] ?? '';
     $imagePath = null;
 
-    // Gérer l'upload d'image
     if (!empty($_FILES['image']['name'])) {
         $targetDir = "uploads/";
         
-        // Créer le dossier s'il n'existe pas
+       
         if (!is_dir($targetDir)) {
             mkdir($targetDir, 0755, true);
         }
@@ -55,7 +54,9 @@ if (!empty($_FILES['document']['name'])) {
     }
 }
 
-
+    $allowedExtensions = ['jpg', 'jpeg', 'png','docx','pdf'];
+    $ext = pathinfo($filename, PATHINFO_EXTENSION);
+    
 
 
         if (move_uploaded_file($_FILES['image']['tmp_name'], $targetFile)) {
@@ -66,7 +67,7 @@ if (!empty($_FILES['document']['name'])) {
         }
     }
 
-    // Insérer les données dans la base SQLite
+
     try {
         $db = new PDO('sqlite:articles.db');
         $db->setAttribute(PDO::ATTR_ERRMODE, PDO::ERRMODE_EXCEPTION);

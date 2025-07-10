@@ -8,7 +8,7 @@ try {
         title TEXT NOT NULL,
         content TEXT NOT NULL,
         image TEXT,
-        created_by INTEGRER,
+        created_by INTEGER,
         created_at DATETIME DEFAULT CURRENT_TIMESTAMP,
         type_content TEXT,
         document TEXT,
@@ -28,8 +28,8 @@ try {
     $db->exec($query_articles);
     $db->exec($query_users);
 
-    echo "✅ Base de données initialisée avec succès.";
+    echo "Base de données initialisée. c'est good :)";
 } catch (PDOException $e) {
-    echo "❌ Erreur : " . $e->getMessage();
+    echo "Base de donnée non initialisé, c'est pas good -_-' : " . $e->getMessage();
 }
 ?>
