@@ -1,7 +1,7 @@
 <?php
 session_start();
 if (!isset($_SESSION['user_id'])) {
-    header("Location: /app/page_authentification.php"); // ta page de login
+    header("Location: /page_authentification.php"); // ta page de login
     exit;
 }
 
@@ -34,7 +34,7 @@ try {
         <h2>Tableau de bord</h2>
          <nav>
             <ul>
-                <li><a href="/app/logout.php"> Se déconnecter</a></li>
+                <li><a href="index.php?page=logout">DECONNEXION</a></li>
             </ul>
         </nav>
     </header>
@@ -47,8 +47,8 @@ try {
 <?php endif; ?>
 
         <div class="dashboard-list">
-            <button ><a href="/app/ajouter_articles.php">AJOUTER ARTICLES OU NOUVELLES</a></button>
-            <button ><a href="/app/liste_articles.php">CONSULTER ARTICLES OU NOUVELLES</a></button>
+            <button ><a href="/ajouter_articles.php">AJOUTER ARTICLES OU NOUVELLES</a></button>
+            <button ><a href="/liste_articles.php">CONSULTER ARTICLES OU NOUVELLES</a></button>
         </div>
 
 </body>

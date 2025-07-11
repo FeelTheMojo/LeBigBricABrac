@@ -14,14 +14,15 @@
         <h2>Le Big Bric à Brac</h2>
         <nav>
             <ul>
-                <li><a href="/app/page_authentification.php">Espace REDAKS</a></li>
+                <li><a href="/dashboard.php">Retour au tableau de bord</a></li>
+                <li><a href="index.php?page=logout">Se déconnecter</a></li>
             </ul>
         </nav>
     </header>
 
     <section class="form-add">
         <h2> Ajouter un article / ou une Long Story Short</h2>
-        <form action="../app/traiter_articles.php" method="POST" enctype="multipart/form-data">
+        <form action="index.php?page=traiter_articles" method="POST" enctype="multipart/form-data">
             
             <div class="titre-nouvelle">
                 <label for="title"> TITRE ARTICLE/ LSS :</label>
@@ -29,7 +30,7 @@
                 
             </div>
 
-            <label for="type_content" id="type_content">SELECTIONNER LE TYPE DE CONTENU :</label>
+            <label for="type_content">SELECTIONNER LE TYPE DE CONTENU :</label>
             <select name="type_content" id="type_content" required>
                 <option value="">--CHOISIR UN TYPE DE PUBLICATION--</option>
                 <option value="article">ARTICLE</option>
@@ -38,8 +39,13 @@
 
 
             <div class="contenu-nouvelle">
+                <label for="content">Résumé :</label>
+                <textarea name="content" id="document" rows="6"  placeholder="Résumé" required></textarea>
+            </div>
+
+            <div class="contenu-nouvelle">
                 <label for="document">AJOUTER LE FICHIER CONTENANT ARTICLE/LSS:</label>
-                <input type="file" name="document" id="document" accept=".pdf,.doc,.docx">
+                <input type="file" name="document" id="document" accept=".pdf,.doc,.docx" required>
             </div>
 
             <div class="couverture">

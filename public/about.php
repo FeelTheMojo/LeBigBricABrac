@@ -11,12 +11,12 @@
 
 <body>
     <header>
-        <h2><a href="index.html">Le Big Bric à Brac</a></h2>
+        <li><a href="index.php?page=home">LE BIG BRIC A BRAC</a></li>
         <nav>
             <ul>
-
-                <li><a href="contact.html">Contacts</a></li>
-                <li><a href="/app/page_authentification.php">Espace REDAKS</a></li>
+                <li><a href="index.php?page=about">A PROPOS</a></li>
+                <li><a href="index.php?page=contact">CONTACT</a></li>
+                <li><a href="index.php?page=page_authentification">ESAPCE REDAK</a></li>
             </ul>
         </nav>
     </header>

@@ -1,11 +1,15 @@
 <?php
+
+
+
+
 ini_set('upload_max_filesize', '10M');
 ini_set('post_max_size', '12M');
 
-session_start();
 $created_by = $_SESSION['user_id'] ?? null;
 
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
+
     $title = trim($_POST['title'] ?? '');
     $content = trim($_POST['content'] ?? '');
     $type_content = trim($_POST['type_content'] ?? '');
@@ -13,7 +17,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     $imagePath = null;
     $documentPath = null;
 
-    $uploadDir = __DIR__ . '/../public/uploads/';
+    $uploadDir = $_SERVER['DOCUMENT_ROOT'] . '/uploads/';
     if (!is_dir($uploadDir)) {
         mkdir($uploadDir, 0777, true);
     }
@@ -68,7 +72,8 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             ':document' => $documentPath
         ]);
 
-        header("Location:/app/liste_articles.php"); exit;
+        header("Location:/index.php?page=liste_articles");
+         exit;
 
     } catch (PDOException $e) {
         echo "Erreur base de données : " . $e->getMessage();

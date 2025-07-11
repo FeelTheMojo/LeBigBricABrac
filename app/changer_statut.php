@@ -15,7 +15,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                 ':id' => $id
             ]);
 
-            header('Location: /app/liste_articles.php'); 
+            header('Location:/index.php?page=liste_articles'); 
             exit;
 
         } catch (PDOException $e) {

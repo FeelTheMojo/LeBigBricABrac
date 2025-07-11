@@ -8,5 +8,4 @@ services:
     volumes:
       - ./public:/var/www/html
       - ./app:/var/www/app
-      - ./uploads:/var/www/html/uploads
       - ./data:/var/www/data

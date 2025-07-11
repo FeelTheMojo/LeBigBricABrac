@@ -1,9 +1,7 @@
 <?php
-session_start();
-
 
 if (!isset($_SESSION['user_id'])) {
-    header("Location: /app/page_authentification.php");
+    header("Location: /page_authentification.php");
     exit;
 }
 
@@ -37,7 +35,8 @@ catch (PDOException $e) {
         <h2>Tableau de bord</h2>
          <nav>
             <ul>
-                <li><a href="/app/logout.php"> Se déconnecter</a></li>
+                <li><a href="/dashboard.php">Retour au tableau de bord</a></li>
+                <li><a href="index.php?page=logout">Se déconnecter</a></li>
             </ul>
         </nav>
     </header>
@@ -65,10 +64,10 @@ catch (PDOException $e) {
                     <?php
                         $imageRelPath = $article['image'] ?? '';
                         $imageWebPath = '/' . ltrim($imageRelPath, '/'); // pour <img src="">
-                        $imageFilePath = __DIR__ . '/../' . ltrim($imageRelPath, '/'); // pour file_exists()
+                        $imageFilePath =$_SERVER['DOCUMENT_ROOT'] . '/' . ltrim($imageRelPath, '/'); // pour file_exists()
 
                         if (!empty($imageRelPath) && file_exists($imageFilePath)): ?>
-                            <img src="/<?= htmlspecialchars($article['image']) ?>" alt="image" style="max-height: 100px;">
+                            <img src="<?= htmlspecialchars($imageWebPath) ?>" alt="image" style="max-height: 100px;">
                         <?php else: ?>
                         Aucune image
                     <?php endif; ?>
@@ -84,11 +83,12 @@ catch (PDOException $e) {
                  <?php
                     $docRelPath = $article['document'] ?? '';
                     $docWebPath = '/' . ltrim($docRelPath, '/');
-                    $docFilePath = __DIR__ . '/../' . ltrim($docRelPath, '/');
+                    $docFilePath = $_SERVER['DOCUMENT_ROOT'] . '/' . ltrim($docRelPath, '/');
+                 ?>
 
-                    if (!empty($docRelPath) && file_exists($docFilePath)): ?>
-                        <a href="/<?= htmlspecialchars($article['document']) ?>" target="_blank">Télécharger document</a>
-                    <?php else: ?>
+                 <?php if (!empty($docRelPath) && file_exists($docFilePath)): ?>
+                        <a href="<?= htmlspecialchars($docWebPath) ?>">Télécharger le document</a>
+                <?php else: ?>
                     Aucun document
                 <?php endif; ?>
 
@@ -97,26 +97,26 @@ catch (PDOException $e) {
                 <?= ucfirst($article['status'] ?? 'standby') ?></td>
 
                 <td>
-                    <form action="/app/changer_statut.php" method="POST" style="display:inline;">
+                    <form action="?page=changer_statut" method="POST" style="display:inline;">
                     <input type="hidden" name="article_id" value="<?= $article['id'] ?>">
                     <input type="hidden" name="status" value="standby">
                     <button class="btn-status" type="submit">Stand-by</button>
                 </form>
 
-                <form action="/app/changer_statut.php" method="POST" style="display:inline;">
+                <form action="?page=changer_statut" method="POST" style="display:inline;">
                 <input type="hidden" name="article_id" value="<?= $article['id'] ?>">
                 <input type="hidden" name="status" value="valide">
                 <button class="btn-status" type="submit">Validé</button>
                 </form>
 
-                <form action="/app/changer_statut.php" method="POST" style="display:inline;">
+                <form action="?page=changer_statut" method="POST" style="display:inline;">
                 <input type="hidden" name="article_id" value="<?= $article['id'] ?>">
                 <input type="hidden" name="status" value="publie">
                 <button class="btn-status" type="submit">Publié</button>
                 </form>
 
                     <br>
-                    <a href="/app/supprimer_article.php?id=<?= $article['id'] ?>" onclick="return confirm('Supprimer cet article ?')">Supprimer</a>
+                    <a href="?page=supprimer_article&id=<?= $article['id'] ?>" onclick="return confirm('Supprimer cet article ?')">Supprimer</a>
                 </td>
             </tr>
         <?php endforeach; ?>
