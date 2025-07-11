@@ -15,9 +15,13 @@ WORKDIR /var/www/html
 
 COPY entrypoint.sh /entrypoint.sh
 RUN chmod +x /entrypoint.sh
-ENTRYPOINT ["/entrypoint.sh"]
+
 
 
 COPY public/ /var/www/html/
 COPY app/ /var/www/app/
 COPY data/ /var/www/data/
+
+RUN mkdir -p /var/www/html/uploads && chown -R www-data:www-data /var/www/html/uploads
+
+ENTRYPOINT ["/entrypoint.sh"]

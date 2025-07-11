@@ -1,23 +1,16 @@
 <?php
-
 if (!isset($_SESSION['user_id'])) {
     header("Location: /index.php?page=page_authentification");
     exit;
 }
-
-
 if (!isset($_GET['id']) || !is_numeric($_GET['id'])) {
     echo "ID invalide.";
     exit;
 }
-
 $id = (int) $_GET['id'];
-
 try {
     $db = new PDO('sqlite:/var/www/data/articles.db');
     $db->setAttribute(PDO::ATTR_ERRMODE, PDO::ERRMODE_EXCEPTION);
-
- 
     $stmt = $db->prepare("SELECT image, document FROM articles WHERE id = :id");
     $stmt->execute([':id' => $id]);
     $article = $stmt->fetch(PDO::FETCH_ASSOC);
@@ -35,16 +28,13 @@ try {
                 unlink($documentPath);
             }
         }
-
         $stmt = $db->prepare("DELETE FROM articles WHERE id = :id");
         $stmt->execute([':id' => $id]);
-
         header("Location:/index.php?page=liste_articles");
         exit;
     } else {
         echo "Article introuvable.";
     }
-
 } catch (PDOException $e) {
     echo "Erreur : " . $e->getMessage();
 }
