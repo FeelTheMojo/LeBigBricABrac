@@ -1,82 +1,75 @@
 <?php
 
+if (session_status() === PHP_SESSION_NONE) {
+    session_start();
+}
 
+require __DIR__ . '/vendor/autoload.php';
 
+use Cloudinary\Configuration\Configuration;
+use Cloudinary\Api\Upload\UploadApi;
 
-ini_set('upload_max_filesize', '10M');
-ini_set('post_max_size', '12M');
+Configuration::instance([
+  'cloud' => [
+    'cloud_name' => getenv('CLOUDINARY_CLOUD_NAME') ?: '',
+    'api_key' => getenv('CLOUDINARY_API_KEY') ?: '',
+    'api_secret' => getenv('CLOUDINARY_API_SECRET') ?: '',
+  ],
+]);
 
 $created_by = $_SESSION['user_id'] ?? null;
 
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
+    $title= trim($_POST['title'] ?? '');
+    $content= trim($_POST['content'] ?? '');
+    $type_content= trim($_POST['type_content'] ?? '');
 
-    $title = trim($_POST['title'] ?? '');
-    $content = trim($_POST['content'] ?? '');
-    $type_content = trim($_POST['type_content'] ?? '');
+    $imageUrl    = null;
+    $documentUrl = null; 
 
-    $imagePath = null;
-    $documentPath = null;
-
-    $uploadDir = $_SERVER['DOCUMENT_ROOT'] . '/uploads/';
-    if (!is_dir($uploadDir)) {
-        mkdir($uploadDir, 0777, true);
+    // --image--
+    if (!empty($_FILES['image']['name']) && $_FILES['image']['error'] === UPLOAD_ERR_OK) {
+        $upload = new UploadApi();
+        $res = $upload->upload($_FILES['image']['tmp_name'], [
+            'folder' => 'bric_a_brac/images',
+        ]);
+        $imageUrl = $res['secure_url'] ?? null;
+        if (!$imageUrl) { die("Échec upload image."); }
     }
 
-
-    if (!empty($_FILES['image']['name'])) {
-        if ($_FILES['image']['error'] === UPLOAD_ERR_OK) {
-            $imageName = uniqid() . '_' . basename($_FILES['image']['name']);
-            $targetImagePath = $uploadDir . $imageName;
-            if (move_uploaded_file($_FILES['image']['tmp_name'], $targetImagePath)) {
-                $imagePath = 'uploads/' . $imageName;
-            } else {
-                echo "Erreur lors de l'upload de l'image.";
-                exit;
-            }
-        } else {
-            echo "Erreur de téléchargement image : " . $_FILES['image']['error'];
-            exit;
-        }
+    // -- doc--
+    if (!empty($_FILES['document']['name']) && $_FILES['document']['error'] === UPLOAD_ERR_OK) {
+        $upload = new UploadApi();
+        $resDoc = $upload->upload($_FILES['document']['tmp_name'], [
+            'folder'        => 'bric_a_brac/docs',
+            'resource_type' => 'raw',
+        ]);
+        $documentUrl = $resDoc['secure_url'] ?? null;
+        if (!$documentUrl) { die("Échec upload document."); }
     }
 
-
-    if (!empty($_FILES['document']['name'])) {
-        if ($_FILES['document']['error'] === UPLOAD_ERR_OK) {
-            $docName = uniqid() . '_' . basename($_FILES['document']['name']);
-            $targetDocPath = $uploadDir . $docName;
-
-            if (move_uploaded_file($_FILES['document']['tmp_name'], $targetDocPath)) {
-                $documentPath = 'uploads/' . $docName;
-            } else {
-                echo "Erreur lors de l'upload du document.";
-                exit;
-            }
-        } else {
-            echo "Erreur de téléchargement document : " . $_FILES['document']['error'];
-            exit;
-        }
-    }
-
+    // -- bdd--
     try {
         $db = new PDO('sqlite:/var/www/data/articles.db');
         $db->setAttribute(PDO::ATTR_ERRMODE, PDO::ERRMODE_EXCEPTION);
 
-        $stmt = $db->prepare("INSERT INTO articles (title, content, image, type_content, created_by, document)
-                              VALUES (:title, :content, :image, :type_content, :created_by, :document)");
+        $stmt = $db->prepare("
+            INSERT INTO articles (title, content, image, type_content, created_by, document)
+            VALUES (:title, :content, :image, :type_content, :created_by, :document)
+        ");
         $stmt->execute([
-            ':title' => $title,
+            ':title'=> $title,
             ':content' => $content,
-            ':image' => $imagePath,
+            ':image'=> $imageUrl,
             ':type_content' => $type_content,
-            ':created_by' => $created_by,
-            ':document' => $documentPath
+            ':created_by'=> $created_by,
+            ':document'=> $documentUrl
         ]);
 
         header("Location:/index.php?page=liste_articles");
-         exit;
+        exit;
 
     } catch (PDOException $e) {
-        echo "Erreur base de données : " . $e->getMessage();
+        die("Erreur base de données : " . $e->getMessage());
     }
 }
-?>
