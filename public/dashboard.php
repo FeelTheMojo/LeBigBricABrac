@@ -1,8 +1,6 @@
 <?php
-session_start();
-if (!isset($_SESSION['user_id'])) {
-    header("Location: /page_authentification.php"); // ta page de login
-    exit;
+if (session_status() === PHP_SESSION_NONE) {
+    session_start();
 }
 
 $username = $_SESSION ['username'] ?? '---';
@@ -12,7 +10,7 @@ $role = $_SESSION['role'] ?? '---';
 <?php
 
 try {
-    $db = new PDO('sqlite:/var/www/data/articles.db');
+    $db = new PDO('sqlite:/var/www/html/data/articles.db');
     $db->setAttribute(PDO::ATTR_ERRMODE, PDO::ERRMODE_EXCEPTION);
 
     $stmt = $db->query("SELECT * FROM articles ORDER BY created_at DESC");
