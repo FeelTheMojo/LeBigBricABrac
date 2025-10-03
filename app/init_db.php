@@ -1,9 +1,9 @@
 <?php
-
 $dbPath = '/var/www/html/data/articles.db';
 
 try {
-    $db = new PDO('sqlite:/var/www/data/articles.db');
+    // utilise bien $dbPath ici
+    $db = new PDO('sqlite:' . $dbPath);
     $db->setAttribute(PDO::ATTR_ERRMODE, PDO::ERRMODE_EXCEPTION);
 
     $query_articles = "
@@ -36,4 +36,3 @@ try {
 } catch (PDOException $e) {
     echo "Base de donnée non initialisé, c'est pas good -_-' : " . $e->getMessage();
 }
-?>
