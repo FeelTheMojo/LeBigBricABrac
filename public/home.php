@@ -86,16 +86,15 @@
     </div>
 
     <section class="box-container-longshortstories">
-
         <div class="box-longshortstory">
-            <a href="https://online.fliphtml5.com/sdxde/xxix/" target="_blank">
+            <a href="https://online.fliphtml5.com/sdxde/rwns/" target="_blank">
                 <img src="images/Pardelalesetoile .jpg" alt="Par delà les étoiles">
                 <div class="hover-text">Par delà les étoiles</div>
             </a>
         </div>
 
         <div class="box-longshortstory">
-            <a href="https://online.fliphtml5.com/sdxde/xxix/" target="_blank">
+            <a href="https://online.fliphtml5.com/sdxde/bdpi/" target="_blank">
                 <img src="images/detective.png" alt="Mysteries">
                 <div class="hover-text">Mysteries</div>
             </a>
@@ -105,6 +104,12 @@
             <a href="https://online.fliphtml5.com/sdxde/xxix/" target="_blank">
                 <img src="images/Artefact.png" alt="Artefact">
                 <div class="hover-text">Artefact</div>
+            </a>
+        </div>
+        <div class="box-longshortstory">
+            <a href="https://online.fliphtml5.com/sdxde/qyfo/" target="_blank">
+                <img src="images/Ile Noire Pexels.jpg" alt="Artefact">
+                <div class="hover-text">L'amour au fil des saison</div>
             </a>
         </div>
     </section>

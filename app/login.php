@@ -15,7 +15,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             $_SESSION['user_id'] = $user['id'];
             $_SESSION['username'] = $user['username'];
             $_SESSION['role'] = $user['role'];
-            header("Location:/dashboard.php");
+            header("Location:/index.php?page=dashboard");
             exit;
         } else {
             echo "<p style='color:red;'> Identifiants ou mot de passe incorrects .</p>";

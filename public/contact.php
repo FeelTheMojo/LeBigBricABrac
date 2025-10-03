@@ -24,10 +24,10 @@
     <section class="linktree">
         <div class="bouton-link">
             <h2>LINK TREE</h2>
-            <button onclick="window.location.href = 'https://www.instagram.com/mojo_music_/';">INSTAGRAM</button>
-            <button onclick="window.location.href = 'https://www.youtube.com/@mojomusic4028';">YOUTUBE</button>
+            <button onclick="window.open('https://www.instagram.com/mojo_music_/');">INSTAGRAM</button>
+            <button onclick="window.open ('https://www.youtube.com/@mojomusic4028');">YOUTUBE</button>
             <button
-                onclick="window.location.href = 'https://open.spotify.com/intl-fr/artist/3OjH85Iy1RKMxxKXoN1eHZ?si=w4Iib7ZIT7Oael-QkFV27A';">SPOTIFY</button>
+                onclick="window.open('https://open.spotify.com/intl-fr/artist/3OjH85Iy1RKMxxKXoN1eHZ?si=w4Iib7ZIT7Oael-QkFV27A');">SPOTIFY</button>
             <button>
                 <p><a href="mailto:mojorosebleue@gmail.com">MAIL : mojorosebleue@gmail.com</a></p>
             </button>
