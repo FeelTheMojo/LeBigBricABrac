@@ -1,27 +1,18 @@
+
 FROM php:8.2-apache
 
-
 RUN apt-get update && apt-get install -y \
-    libsqlite3-dev \
-    && docker-php-ext-install pdo pdo_sqlite
+    libzip-dev unzip git \
+  && docker-php-ext-install pdo pdo_sqlite
+
+COPY --from=composer:2 /usr/bin/composer /usr/bin/composer
 
 
-COPY php.ini /usr/local/etc/php/
+WORKDIR /var/www
+COPY composer.json composer.lock ./
+RUN composer install --no-dev --prefer-dist --no-interaction --optimize-autoloader
+
+COPY . /var/www
 
 
-RUN mkdir -p /var/www/html/uploads \
-    && mkdir -p /var/www/data \
-    && chmod -R 777 /var/www/data /var/www/html/uploads
-
-
-WORKDIR /var/www/html
-
-COPY public/ /var/www/html/
-COPY app/ /var/www/app/
-COPY data/ /var/www/data/
-COPY entrypoint.sh /entrypoint.sh
-
-
-RUN chmod +x /entrypoint.sh
-
-ENTRYPOINT ["/entrypoint.sh"]
+RUN sed -ri 's#DocumentRoot /var/www/html#DocumentRoot /var/www/public
