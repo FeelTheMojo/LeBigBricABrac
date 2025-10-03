@@ -2,7 +2,7 @@
 
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     try {
-        $db = new PDO('sqlite:/var/www/data/articles.db');
+        $db = new PDO('sqlite:/var/www/html/data/articles.db');
         
         $username = trim($_POST['username']);
         $password = trim($_POST['password']);

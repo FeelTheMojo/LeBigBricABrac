@@ -9,7 +9,7 @@ if (!isset($_GET['id']) || !is_numeric($_GET['id'])) {
 }
 $id = (int) $_GET['id'];
 try {
-    $db = new PDO('sqlite:/var/www/data/articles.db');
+    $db = new PDO('sqlite:/var/www/html/data/articles.db');
     $db->setAttribute(PDO::ATTR_ERRMODE, PDO::ERRMODE_EXCEPTION);
     $stmt = $db->prepare("SELECT image, document FROM articles WHERE id = :id");
     $stmt->execute([':id' => $id]);

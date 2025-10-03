@@ -1,6 +1,6 @@
 <?php
 
-$dbPath = '/var/www/data/articles.db';
+$dbPath = '/var/www/html/data/articles.db';
 
 try {
     $db = new PDO('sqlite:/var/www/data/articles.db');

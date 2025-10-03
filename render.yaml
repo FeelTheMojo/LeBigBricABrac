@@ -15,7 +15,7 @@ services:
       - key: CLOUDINARY_API_SECRET
         sync: false
 
-
+    disks:
       - name: data
         mountPath: /var/www/html/data
         sizeGB: 1

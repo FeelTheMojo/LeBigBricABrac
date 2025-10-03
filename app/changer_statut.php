@@ -6,7 +6,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 
     if ($id && in_array($status, ['standby', 'valide', 'publie'])) {
         try {
-            $db = new PDO('sqlite:/var/www/data/articles.db');
+            $db = new PDO('sqlite:/var/www/html/data/articles.db');
             $db->setAttribute(PDO::ATTR_ERRMODE, PDO::ERRMODE_EXCEPTION);
 
             $stmt = $db->prepare("UPDATE articles SET status = :status WHERE id = :id");
