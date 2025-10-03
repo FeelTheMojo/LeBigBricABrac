@@ -1,2 +1,3 @@
 uploads/*
-.env
+.env   
+/data/articles.db
